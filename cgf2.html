@@ -259,7 +259,7 @@
         <p>&copy; 2025 陈氏家族 版权所有</p>
     </footer>
 
-    <script src="data.js"></script>
+    <script>document.write('<script src="data.js?v=' + Date.now() + '"><\/script>');</script>
     <script>
         function getParam(n) { const p = new URLSearchParams(window.location.search); return p.get(n); }
         const id = parseInt(getParam('id'));
@@ -296,7 +296,8 @@
             const initial = name ? name.charAt(0) : '?';
 
             let html = '<div class="detail-header"><div class="avatar-area"><div class="avatar-photo">';
-            html += img ? '<img src="' + h(img) + '" alt="' + h(name) + '">' : initial;
+            // 图片加载失败时（文件缺失/图床失效/网络拦截）自动回退为名字首字占位，避免裂图
+            html += img ? '<img src="' + h(img) + '" alt="' + h(name) + '" data-initial="' + initial + '" onerror="this.outerHTML=this.dataset.initial">' : initial;
             html += '</div></div><div class="info-area">';
             html += '<h2>' + h(name) + '</h2>';
             html += '<div class="info-badges">';
