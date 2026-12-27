@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>陈氏家谱 · 大排行</title>
+<link rel="stylesheet" href="gushu.css">
+<script>document.write('<link rel="stylesheet" href="gushu.css?v='+Date.now()+'">');</script>
+</head>
+<body>
+
+<div class="nav-tag">
+  <a href="fugu.html">首页</a>
+  <a href="ls.html">族史</a>
+  <a href="zp.html">图谱</a>
+  <a href="lt.html">论坛</a>
+</div>
+<div class="book-mark">颍川陈氏 · 大排行</div>
+
+<div class="stage">
+  <div class="book" id="book"></div>
+</div>
+<div class="hint" id="hint">轻点页面左／右半侧 · 或左右滑动翻页 · 点名字格看其行年</div>
+
+<script>document.write('<script src="data.js?v=' + Date.now() + '"><\/script>');</script>
+<script src="gushu.js"></script>
+<script>
+function getParam(n){ return new URLSearchParams(window.location.search).get(n); }
+var id = parseInt(getParam('id'));
+function cn(n){var C=['〇','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五'];return C[n]||String(n);}
+
+var all = familyData;
+var m = all.find(function(x){return x.ID===id;});
+
+var pages;
+if(!m){
+  pages=[
+    {type:'cover', big:'未载', sub:'谱中未查此员', era:'', seal:'陈氏家谱'},
+    {type:'cols', folio:'排行', segs:[{k:'chap',t:'未载'},{k:'para',t:'谱中未查此员（ID '+id+'），请返回名录另检。'}]},
+    {type:'end'}
+  ];
+}else{
+  var father=all.find(function(x){return x.ID===m['父亲ID'];});
+  var grandfather=father?all.find(function(x){return x.ID===father['父亲ID'];}):null;
+
+  var corner=[
+    {t:'返行年', href:'cgf22.html?id='+m.ID},
+    {t:'返回名录', href:'fugu.html?find='+encodeURIComponent(m['姓名']), alt:true}
+  ];
+  pages=[
+    {type:'cover', big:'大排行', sub:m['姓名']+' · 本支行第', era:'光绪旧辑 · 乙巳重梓', seal:'陈氏家谱', corner:corner}
+  ];
+
+  /* —— 辈分链页 —— */
+  var chain=[{k:'chap', t:'辈分链'}];
+  var path=[];
+  var gggrandfather=grandfather?all.find(function(x){return x.ID===grandfather['父亲ID'];}):null;
+  if(gggrandfather) path.push(gggrandfather['姓名']);
+  if(grandfather)   path.push(grandfather['姓名']);
+  if(father)        path.push(father['姓名']);
+  path.push(m['姓名']);
+  chain.push({k:'para', t:'自远而近：'+path.join(' → ')+'。'});
+  chain.push({k:'para', t:'下页列亲兄弟之序，再列堂兄弟大排行。字格之中，标注行第；点按名字，可转看其行年。'});
+  pages.push({type:'cols', folio:'排行 · 链', segs:chain, corner:corner, seal:{t:'颍川',pos:'bottom:12%;left:16%;'}});
+
+  /* —— 亲兄弟排行：字格页，每页10格（与单人信息页同制式） —— */
+  var order=["行一","行二","行三","行四","行五","行六","行七","行八","行九","行十","十一","十二","十三","十四","十五","十六"];
+  var brothers=all.filter(function(x){return x['父亲ID']===m['父亲ID'];}).sort(function(a,b){return (a['出生年份']||0)-(b['出生年份']||0);});
+  var bItems=brothers.map(function(b,i){
+    return {
+      t:b['姓名'], name:b['姓名'],
+      ord:order[i]||('行'+(i+1)),
+      sub1:b['出生年份']?String(b['出生年份']):'',
+      sub2:b['终年']?String(b['终年']):'',
+      href:'cgf22.html?id='+b.ID,
+      self:(b.ID===m.ID)
+    };
+  });
+  for(var i0=0;i0<bItems.length;i0+=10){
+    pages.push({
+      type:'roster',
+      chap:'亲兄弟',
+      folio:'排行 · 亲'+(bItems.length>10?(' '+(Math.floor(i0/10)+1)+'/'+Math.ceil(bItems.length/10)):''),
+      items:bItems.slice(i0,i0+10),
+      corner:corner
+    });
+  }
+
+  /* —— 堂兄弟大排行 —— */
+  if(grandfather){
+    var grandUncles=all.filter(function(x){return x['父亲ID']===grandfather.ID;});
+    var grandRanking=[];
+    grandUncles.forEach(function(gu){
+      all.filter(function(x){return x['父亲ID']===gu.ID;})
+         .forEach(function(s){ grandRanking.push({s:s, parent:gu['姓名']}); });
+    });
+    grandRanking.sort(function(a,b){return (a.s['出生年份']||0)-(b.s['出生年份']||0);});
+
+    if(grandRanking.length>1){
+      var gItems=grandRanking.map(function(o,i){
+        return {
+          t:o.s['姓名'], name:o.s['姓名'],
+          ord:order[i]||('行'+(i+1)),
+          sub1:'父'+o.parent,
+          sub2:o.s['出生年份']?String(o.s['出生年份']):'',
+          href:'cgf22.html?id='+o.s.ID,
+          self:(o.s.ID===m.ID)
+        };
+      });
+      var totalPages=Math.ceil(gItems.length/10);
+      for(var j0=0;j0<gItems.length;j0+=10){
+        pages.push({
+          type:'roster',
+          chap:'堂排行',
+          folio:'排行 · 堂'+(totalPages>1?(' '+(Math.floor(j0/10)+1)+'/'+totalPages):''),
+          items:gItems.slice(j0,j0+10),
+          corner:corner
+        });
+      }
+    }
+  }
+
+  pages.push({type:'end'});
+}
+
+window.GS_PAGES=pages;
+GS.boot('book');
+</script>
+</body>
+</html>

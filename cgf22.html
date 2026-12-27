@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>陈氏家谱 · 成员行年</title>
+<link rel="stylesheet" href="gushu.css">
+<script>document.write('<link rel="stylesheet" href="gushu.css?v='+Date.now()+'">');</script>
+</head>
+<body>
+
+<div class="nav-tag">
+  <a href="fugu.html">首页</a>
+  <a href="ls2.html">族史</a>
+  <a href="zp.html">图谱</a>
+  <a href="lt.html">论坛</a>
+</div>
+<div class="book-mark">颍川陈氏 · 行年</div>
+
+<div class="stage">
+  <div class="book" id="book"></div>
+</div>
+<div class="hint" id="hint">点名字格看其行年 · 右上角返回名录</div>
+
+<script>document.write('<script src="data.js?v=' + Date.now() + '"><\/script>');</script>
+<script src="gushu.js"></script>
+<script>
+function getParam(n){ return new URLSearchParams(window.location.search).get(n); }
+var id = parseInt(getParam('id'));
+var zodiacAnimals = ["鼠","牛","虎","兔","龙","蛇","马","羊","猴","鸡","狗","猪"];
+function h(s){ return (s==null)?'':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function cn(n){var C=['〇','一','二','三','四','五','六','七','八','九','十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十'];return C[n]||String(n);}
+
+var data = familyData;
+var m = data.find(function(x){return x.ID===id;});
+
+var pages;
+
+if(!m){
+  pages = [
+    {type:'mix', folio:'行年', segs:[{k:'chap',t:'未载'},{k:'para',t:'谱中未查此员（ID '+id+'），请返回名录另检。'}],
+     lineage:[], items:[], corner:[{t:'返回名录', href:'.html'}]}
+  ];
+}else{
+  var name=m['姓名'], birthYear=m['出生年份'], birthday=m['生日']||'';
+  var deathYear=m['终年'], spouse=m['配偶']||'', daughter=m['女儿']||'';
+  var contact=m['联系方式']||'', remark=m['备注']||'', gen=m['代数'];
+  var fxid=m['父亲ID'];
+  var alive=!deathYear||deathYear===0;
+  var ageVal=(alive?(new Date().getFullYear()-birthYear+1):(deathYear-birthYear+1))+' 岁';
+  var zodiac=zodiacAnimals[(((birthYear-1300)%12)+12)%12];
+
+  var backBtn={t:'返回名录', href:'fugu.html?find='+encodeURIComponent(name)};
+  var father=data.find(function(x){return x.ID===fxid;});
+  var order=["老大","老二","老三","老四","老五","老六","老七","老八","老九","老十","十一","十二"];
+  var brothers=data.filter(function(x){return x['父亲ID']===fxid;});
+
+  var corner=[backBtn];
+  if(brothers.length>1) corner.push({t:'大排行', href:'cgf33.html?id='+m.ID, alt:true});
+
+  /* —— 父亲：置于姓名上方的横条，只显示名字 —— */
+  var fatherBar=father?{t:father['姓名'], href:'2.html?id='+father.ID}:{t:'未知', href:'#'};
+
+  /* —— 诸子字格（只显示排行+名字，不含年份；本人与兄弟孙辈均不再显示） —— */
+  var sons=data.filter(function(x){return x['父亲ID']===m.ID;}).sort(function(a,b){return (a['出生年份']||0)-(b['出生年份']||0);});
+  var sorder=["长子","次子","三子","四子","五子","六子","七子","八子","九子","十子"];
+  var sonItems=sons.map(function(s,i){
+    return {t:s['姓名'], name:s['姓名'], ord:sorder[i]||('子'+(i+1)), href:'cgf22.html?id='+s.ID};
+  });
+
+  /* —— 行年正文（中部竖排，生/卒/年龄各自换列） —— */
+  var p1=[{k:'chap', t:name}];
+  p1.push({k:'item', t:'第'+(gen||'?')+'世 · 属'+zodiac});
+  p1.push({k:'item', t:'生于'+birthYear+'年'});
+  if(birthday) p1.push({k:'item', t:'农历'+birthday});
+  if(!alive){
+    p1.push({k:'item', t:'卒于'+deathYear+'年'});
+    p1.push({k:'item', t:'终年'+ageVal});
+  }else{
+    p1.push({k:'item', t:'今在世'});
+    p1.push({k:'item', t:'年'+ageVal});
+  }
+  if(contact) p1.push({k:'para', t:'联络方式：'+contact+'。'});
+  if(spouse){
+    /* 配偶每位独占一列（原配/继配/续配分开） */
+    String(spouse).split(/\n/)
+      .reduce(function(acc,s){ return acc.concat(s.split(/(?=继配|续配)/)); },[])
+      .map(function(s){ return s.trim(); }).filter(Boolean)
+      .forEach(function(sp){
+        p1.push({k:'item', t:/^(原配|继配|续配|配)/.test(sp)? sp : '配 '+sp});
+      });
+  }
+  if(daughter){
+    /* 每个女儿独占一列 */
+    String(daughter).split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean)
+      .forEach(function(d){
+        p1.push({k:'item', t:d});
+      });
+  }
+  if(remark)  p1.push({k:'para', t:'备考：'+remark+'。'});
+
+  /* —— 单人信息：仅一页，不翻页 —— */
+  pages=[{type:'mix', folio:'行年 · '+name, segs:p1, fs0:24, father:fatherBar, items:sonItems,
+          corner:corner}];
+}
+
+window.GS_PAGES=pages;
+GS.boot('book');
+</script>
+</body>
+</html>

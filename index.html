@@ -183,9 +183,44 @@
         @media (max-width: 480px) {
             .search-box input { width: 180px; }
         }
+
+        /* 右上角风格切换按钮让位：导航菜单避开 fixed 按钮 */
+        .nav-inner { padding-right: 132px; }
+        @media (max-width: 600px) {
+            .nav-inner { padding-right: 92px; }
+        }
     </style>
 </head>
 <body>
+    <!-- 风格切换按钮（fixed，两页样式一致） -->
+    <style>
+        .style-switch {
+            position: fixed; top: 14px; right: 14px; z-index: 2000;
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 8px 16px;
+            font-family: "KaiTi", "STKaiti", "楷体", serif;
+            font-size: 14.5px; letter-spacing: 3px;
+            color: #ecd9a6; text-decoration: none;
+            background: linear-gradient(180deg, #4a3623 0%, #2b1e12 100%);
+            border: 1px solid rgba(201, 163, 78, 0.75); border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(20, 12, 4, 0.45), inset 0 0 0 1px rgba(236, 217, 166, 0.12);
+            cursor: pointer; white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+        .style-switch::before { content: '❖'; font-size: 12px; color: #c9a34e; transition: color 0.25s ease; }
+        .style-switch:hover {
+            background: linear-gradient(180deg, #c9a34e, #a5823a);
+            color: #2b1e12;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(20, 12, 4, 0.55);
+        }
+        .style-switch:hover::before { color: #2b1e12; }
+        .style-switch:active { transform: translateY(0); }
+        @media (max-width: 600px) {
+            .style-switch { top: 8px; right: 8px; padding: 5px 9px; font-size: 12px; letter-spacing: 2px; gap: 5px; }
+        }
+    </style>
+    <a class="style-switch" href="fugu.html" title="切换到仿古书页风格">古书版</a>
     <nav class="navbar">
         <div class="nav-inner">
             <a href="index.html" class="nav-logo">陈氏家族</a>
