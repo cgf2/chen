@@ -1,3 +1,58 @@
+/* ============================================================
+   全站反注入防护（data.js 被所有页面加载，此处全局生效）
+   背景：部分免费托管空间/HTTP 运营商会向页面注入广告 iframe
+   规则：本站不使用任何 iframe → 出现即拦截；
+        跨域 <script src> → 拦截；同源/相对路径脚本放行
+   ============================================================ */
+(function () {
+    var OWN_HOST = location.host; // file:// 打开时为空串
+
+    function isForeign(url) {
+        if (!url) return true; // 无 src 的 iframe 一律视为注入
+        try { return new URL(url, location.href).host !== OWN_HOST; }
+        catch (e) { return true; }
+    }
+
+    function kill(el, why) {
+        if (el.parentNode) el.parentNode.removeChild(el);
+        try { console.warn('[防护] 已拦截注入内容:', why, el.src || el.id || ''); } catch (e) {}
+    }
+
+    function inspect(node) {
+        if (node.nodeType !== 1) return;
+        if (node.tagName === 'IFRAME') { kill(node, 'iframe'); return; }
+        if (node.tagName === 'SCRIPT' && node.src && isForeign(node.getAttribute('src'))) {
+            kill(node, '跨域脚本');
+            return;
+        }
+        if (node.querySelectorAll) {
+            var frames = node.querySelectorAll('iframe');
+            for (var i = frames.length - 1; i >= 0; i--) kill(frames[i], '嵌套iframe');
+        }
+    }
+
+    // 清理已注入的 iframe
+    function sweep() {
+        var frames = document.querySelectorAll('iframe');
+        for (var i = frames.length - 1; i >= 0; i--) kill(frames[i], '存量iframe');
+    }
+
+    // 监听后续动态注入（广告脚本通常延迟数秒弹出）
+    var mo = new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+            var added = muts[i].addedNodes;
+            for (var j = 0; j < added.length; j++) inspect(added[j]);
+        }
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+
+    // 弹窗广告兜底：本站不用 window.open
+    try { window.open = function () { return null; }; } catch (e) {}
+
+    if (document.readyState !== 'loading') sweep();
+    else document.addEventListener('DOMContentLoaded', sweep);
+})();
+
 window.familyData = [
   {
     "ID": 1,

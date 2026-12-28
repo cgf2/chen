@@ -5,13 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>陈氏家谱 · 家族历史</title>
 <style>
-<<<<<<< HEAD
 /* 毛笔字体：双镜像源加载，任一成功即可；加载失败也不会白屏 */
 @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap');
 @import url('https://fonts.loli.net/css2?family=Ma+Shan+Zheng&display=swap');
-=======
-@import url('https://fonts.loli.net/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&family=ZCOOL+XiaoWei&display=swap');
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
 
 :root{
   --ink:      #3a2c1a;
@@ -20,22 +16,13 @@
   --paper-2:  #dfcb9c;
   --seal:     #a5352a;
   --gold:     #8a6a2f;
-<<<<<<< HEAD
   /* 全页统一字体栈：网络毛笔字 → 各系统自带毛笔风格字体 → 兜底衬线 */
   --brush: 'Ma Shan Zheng','Zhi Mang Xing','STXingkai','华文行楷','Kaiti SC','KaiTi','楷体','DFKai-SB','BiauKai','STKaiti',serif;
-=======
-  --brush: 'Ma Shan Zheng','Zhi Mang Xing','STXingkai','华文行楷','KaiTi','楷体','ZCOOL XiaoWei',serif;
-  --kai:   'ZCOOL XiaoWei','KaiTi','楷体','STKaiti','SimSun',serif;
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{height:100%;}
 body{
-<<<<<<< HEAD
   font-family:var(--brush);
-=======
-  font-family:var(--kai);
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
   color:var(--ink);
   background:
     radial-gradient(ellipse at 50% 38%, rgba(255,225,160,.14), transparent 60%),
@@ -70,11 +57,7 @@ body::before{
 .book{
   position:relative;
   width:min(92vw,560px);
-<<<<<<< HEAD
   height:min(86dvh,700px);
-=======
-  height:min(76dvh,700px);
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
   filter:drop-shadow(0 26px 34px rgba(0,0,0,.6));
   cursor:pointer;
 }
@@ -171,11 +154,7 @@ body::before{
 .folio{
   position:absolute;right:7px;top:50%;transform:translateY(-50%);
   writing-mode:vertical-rl;
-<<<<<<< HEAD
   font-family:var(--brush);font-size:13px;color:#6d5334;
-=======
-  font-family:var(--kai);font-size:12px;color:#6d5334;
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
   letter-spacing:4px;z-index:7;
 }
 /* ===================== 封面 / 封底 ===================== */
@@ -196,11 +175,7 @@ body::before{
 .cover-face .era{
   position:absolute;bottom:15%;left:26%;
   writing-mode:vertical-rl;
-<<<<<<< HEAD
   font-family:var(--brush);font-size:15px;letter-spacing:5px;color:#6d5334;
-=======
-  font-family:var(--kai);font-size:14px;letter-spacing:5px;color:#6d5334;
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
 }
 .seal{
   position:absolute;bottom:12%;right:26%;
@@ -240,7 +215,6 @@ body::before{
 }
 .flipper .face .pg{opacity:1;}
 .flipper .back{transform:rotateY(180deg);}
-<<<<<<< HEAD
 /* 操作提示 */
 .hint{
   position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
@@ -250,46 +224,14 @@ body::before{
 }
 @media (min-width:900px){
   .book{width:min(70vw,600px);height:min(84dvh,740px);}
-=======
-/* ===================== 控制条 ===================== */
-.controls{
-  position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-  z-index:60;display:flex;align-items:center;gap:14px;
-  color:#d9c193;font-family:var(--kai);font-size:13px;letter-spacing:2px;
-  background:rgba(30,18,8,.68);
-  border:1px solid rgba(217,193,147,.3);
-  padding:7px 16px;border-radius:30px;backdrop-filter:blur(3px);
-}
-.controls button{
-  font-family:var(--brush);font-size:17px;letter-spacing:3px;
-  color:#f0dfb8;background:linear-gradient(180deg,#7c2f24,#5f231a);
-  border:1px solid #3f1710;border-radius:20px;
-  padding:5px 16px;cursor:pointer;
-  box-shadow:0 2px 5px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,230,190,.25);
-}
-.controls button:active{transform:translateY(1px);}
-.controls button:disabled{opacity:.35;cursor:default;}
-.hint{
-  position:fixed;bottom:calc(64px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-  z-index:60;color:rgba(225,200,155,.75);white-space:nowrap;
-  font-size:12px;letter-spacing:2px;font-family:var(--kai);
-  pointer-events:none;transition:opacity 1s;
-}
-@media (min-width:900px){
-  .book{width:min(70vw,600px);height:min(80dvh,740px);}
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
 }
 </style>
 </head>
 <body>
 
 <div class="nav-tag">
-<<<<<<< HEAD
   <a href="fugu.html">首页</a>
-=======
-  <a href="index.html">首页</a>
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
-  <a href="ls.html" class="cur">族史</a>
+  <a href="ls2.html" class="cur">族史</a>
   <a href="zp.html">图谱</a>
   <a href="lt.html">论坛</a>
 </div>
@@ -299,16 +241,7 @@ body::before{
   <div class="book" id="book"></div>
 </div>
 
-<<<<<<< HEAD
 <div class="hint" id="hint">轻点页面左／右半侧 · 或左右滑动翻页</div>
-=======
-<div class="controls">
-  <button id="btnPrev">◀ 前页</button>
-  <span id="pageInfo">封面</span>
-  <button id="btnNext">后页 ▶</button>
-</div>
-<div class="hint" id="hint">点击页面左／右半侧翻页 · 手机左右滑动亦可</div>
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
 
 <script>
 /* ============ 全书文字（原文照录，改文字只动这里） ============ */
@@ -412,10 +345,6 @@ var PAGES = [
   {type:'text', p:'ba',    folio:'卷一 · 第十三页', seal:'陈氏家谱'},
   {type:'end'}
 ];
-<<<<<<< HEAD
-=======
-var NAMES = ['封面','凡例','起源','起源 续','迁徙','名人','家训','家训 续','谱序一','谱序二','谱序三','谱序四','辈份','辈份附注','跋','封底'];
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
 
 var STITCH = '<div class="gutter"><i></i><i></i><i></i><i></i></div>';
 
@@ -516,7 +445,6 @@ function layoutAll(){
   for (var i = 0; i < list.length; i++) layoutPage(list[i]);
 }
 layoutAll();
-<<<<<<< HEAD
 /* 毛笔字体为网络加载：加载完成后按真实字宽重新排版，保证各端一致 */
 if (document.fonts){
   document.fonts.load('20px "Ma Shan Zheng"').then(layoutAll).catch(function(){});
@@ -532,27 +460,10 @@ if (window.visualViewport){
 
 /* ============ 翻页（轻点半侧 / 左右滑动 / 方向键） ============ */
 var cur = 0, animating = false;
-=======
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutAll);
-var _rt;
-window.addEventListener('resize', function(){ clearTimeout(_rt); _rt = setTimeout(layoutAll, 200); });
-
-/* ============ 单页翻页 ============ */
-var cur = 0, animating = false;
-var btnPrev = document.getElementById('btnPrev');
-var btnNext = document.getElementById('btnNext');
-var info = document.getElementById('pageInfo');
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
 var hint = document.getElementById('hint');
 
 function setState(){
   pages.forEach(function(p, i){ p.classList.toggle('cur', i === cur); });
-<<<<<<< HEAD
-=======
-  info.textContent = NAMES[cur] || (cur + 1) + ' / ' + pages.length;
-  btnPrev.disabled = cur <= 0;
-  btnNext.disabled = cur >= pages.length - 1;
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
 }
 
 function flip(to){
@@ -590,11 +501,6 @@ function flip(to){
   if (hint) hint.style.opacity = 0;
 }
 
-<<<<<<< HEAD
-=======
-btnPrev.addEventListener('click', function(e){ e.stopPropagation(); flip(cur - 1); });
-btnNext.addEventListener('click', function(e){ e.stopPropagation(); flip(cur + 1); });
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
 book.addEventListener('click', function(e){
   var r = book.getBoundingClientRect();
   (e.clientX - r.left) < r.width / 2 ? flip(cur - 1) : flip(cur + 1);
@@ -603,7 +509,6 @@ document.addEventListener('keydown', function(e){
   if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); flip(cur + 1); }
   if (e.key === 'ArrowLeft'  || e.key === 'PageUp')  { e.preventDefault(); flip(cur - 1); }
 });
-<<<<<<< HEAD
 var tx = null, ty = null;
 book.addEventListener('touchstart', function(e){
   tx = e.touches[0].clientX; ty = e.touches[0].clientY;
@@ -620,18 +525,6 @@ book.addEventListener('touchend', function(e){
 
 setState();
 setTimeout(function(){ if (hint) hint.style.opacity = 0; }, 6000);
-=======
-var tx = null;
-book.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; }, {passive:true});
-book.addEventListener('touchend', function(e){
-  if (tx === null) return;
-  var dx = e.changedTouches[0].clientX - tx;
-  if (Math.abs(dx) > 40){ dx < 0 ? flip(cur + 1) : flip(cur - 1); }
-  tx = null;
-}, {passive:true});
-
-setState();
->>>>>>> 362afc97f5ee582fc5a722bc462442fedfc4dbf8
 </script>
 </body>
 </html>

@@ -1,530 +1,257 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>陈氏家谱 · 家族历史</title>
-<style>
-/* 毛笔字体：双镜像源加载，任一成功即可；加载失败也不会白屏 */
-@import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap');
-@import url('https://fonts.loli.net/css2?family=Ma+Shan+Zheng&display=swap');
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈氏家族 - 家族历史</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        .history-wrap {
+            max-width: 1000px;
+            margin: 30px auto 40px;
+            padding: 0 24px;
+        }
 
-:root{
-  --ink:      #3a2c1a;
-  --ink-soft: #5a4630;
-  --paper:    #e8d9b0;
-  --paper-2:  #dfcb9c;
-  --seal:     #a5352a;
-  --gold:     #8a6a2f;
-  /* 全页统一字体栈：网络毛笔字 → 各系统自带毛笔风格字体 → 兜底衬线 */
-  --brush: 'Ma Shan Zheng','Zhi Mang Xing','STXingkai','华文行楷','Kaiti SC','KaiTi','楷体','DFKai-SB','BiauKai','STKaiti',serif;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html,body{height:100%;}
-body{
-  font-family:var(--brush);
-  color:var(--ink);
-  background:
-    radial-gradient(ellipse at 50% 38%, rgba(255,225,160,.14), transparent 60%),
-    repeating-linear-gradient(96deg, #3a2415 0 14px, #402a18 14px 27px, #35200f 27px 41px, #3d2716 41px 58px),
-    #362112;
-  min-height:100vh;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  overflow:hidden;user-select:none;
-  -webkit-tap-highlight-color:transparent;
-}
-body::before{
-  content:'';position:fixed;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.55) 100%);
-}
-.nav-tag{position:fixed;top:12px;left:12px;z-index:50;display:flex;gap:6px;writing-mode:vertical-rl;}
-.nav-tag a{
-  font-family:var(--brush);font-size:14px;letter-spacing:3px;
-  color:#d9c193;text-decoration:none;
-  background:linear-gradient(180deg,#7c2f24,#63241b);
-  padding:12px 6px 18px;border-radius:2px 2px 8px 8px;
-  box-shadow:2px 3px 6px rgba(0,0,0,.45);
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);
-}
-.nav-tag a.cur{background:linear-gradient(180deg,#9c3f30,#7c2f24);}
-.book-mark{
-  position:fixed;top:14px;right:16px;z-index:50;
-  writing-mode:vertical-rl;font-family:var(--brush);
-  color:#c9ad7c;font-size:15px;letter-spacing:5px;opacity:.85;
-}
-/* ===================== 单页书 ===================== */
-.stage{position:relative;perspective:2200px;}
-.book{
-  position:relative;
-  width:min(92vw,560px);
-  height:min(86dvh,700px);
-  filter:drop-shadow(0 26px 34px rgba(0,0,0,.6));
-  cursor:pointer;
-}
-.book::after{
-  content:'';position:absolute;left:-8px;top:8px;bottom:-10px;width:calc(100% + 16px);
-  background:repeating-linear-gradient(90deg,#cbb183 0 3px,#a58a5c 3px 5px),#b09468;
-  border-radius:6px;z-index:-1;box-shadow:0 12px 22px rgba(0,0,0,.5);
-}
-.pg{
-  position:absolute;inset:0;
-  opacity:0;pointer-events:none;
-  overflow:hidden;
-  clip-path:polygon(
-    1.2% 0.6%, 9% 0.2%, 18% 1%, 30% 0.4%, 44% 1.1%, 58% 0.3%, 71% 1%, 84% 0.4%, 94% 1%, 99.4% 0.5%,
-    98.8% 8%, 99.6% 17%, 98.9% 29%, 99.5% 41%, 98.8% 55%, 99.6% 68%, 99% 80%, 99.6% 91%, 98.6% 99.4%,
-    90% 99.2%, 78% 99.7%, 64% 99%, 50% 99.6%, 37% 99%, 24% 99.7%, 12% 99.1%, 4% 99.6%, 0.6% 99.2%,
-    1.1% 88%, 0.4% 76%, 1.2% 63%, 0.5% 50%, 1.3% 37%, 0.5% 24%, 1.2% 12%
-  );
-  background:
-    radial-gradient(ellipse 340px 200px at 82% 10%, rgba(140,100,40,.16), transparent 70%),
-    radial-gradient(ellipse 280px 340px at 8% 88%, rgba(120,85,35,.18), transparent 70%),
-    radial-gradient(ellipse 120px 90px at 60% 55%, rgba(150,110,50,.10), transparent 70%),
-    radial-gradient(ellipse 90px 130px at 30% 25%, rgba(110,75,30,.12), transparent 70%),
-    linear-gradient(160deg, var(--paper) 0%, var(--paper-2) 55%, #d5bd8d 100%);
-  box-shadow:inset 0 0 60px rgba(110,75,30,.28), inset 0 0 8px rgba(80,50,20,.25);
-}
-.pg.cur{opacity:1;}
-.pg::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(circle 4px at 12% 22%, rgba(96,64,28,.5), transparent 70%),
-    radial-gradient(circle 3px at 78% 14%, rgba(96,64,28,.45), transparent 70%),
-    radial-gradient(circle 5px at 88% 62%, rgba(96,64,28,.4), transparent 70%),
-    radial-gradient(circle 3px at 22% 82%, rgba(96,64,28,.5), transparent 70%),
-    radial-gradient(circle 2px at 45% 45%, rgba(96,64,28,.4), transparent 70%),
-    radial-gradient(circle 6px at 66% 90%, rgba(96,64,28,.3), transparent 72%),
-    radial-gradient(circle 3px at 92% 33%, rgba(96,64,28,.4), transparent 70%),
-    radial-gradient(circle 2px at 33% 8%, rgba(96,64,28,.5), transparent 70%);
-}
-.pg::after{
-  content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0 0.2 0 0 0 0.06 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
-}
-.frame{
-  position:absolute;inset:14px 16px;
-  border:2px solid rgba(85,60,25,.55);
-  outline:1px solid rgba(85,60,25,.3);
-  outline-offset:3px;
-  pointer-events:none;z-index:6;
-}
-.gutter{
-  position:absolute;top:0;bottom:0;left:0;width:34px;pointer-events:none;z-index:7;
-  background:linear-gradient(to right, rgba(60,40,15,.38), transparent);
-}
-.gutter::before{
-  content:'';position:absolute;left:13px;top:12%;bottom:12%;width:2.5px;
-  background:linear-gradient(#6b4a22,#4c3215);opacity:.8;border-radius:2px;
-}
-.gutter i{
-  position:absolute;left:11px;width:7px;height:7px;border-radius:50%;
-  background:radial-gradient(circle at 40% 35%, #2b1c0e, #52381e 70%);
-  box-shadow:inset 0 1px 2px rgba(0,0,0,.8);
-}
-.gutter i:nth-child(1){top:12%;} .gutter i:nth-child(2){top:37%;}
-.gutter i:nth-child(3){top:62%;} .gutter i:nth-child(4){top:87%;}
-/* ===================== 竖排分列 ===================== */
-.cols{
-  position:absolute;inset:34px 34px 34px 44px;
-  display:flex;flex-direction:row-reverse;
-  align-items:stretch;overflow:hidden;
-}
-.cols.short{bottom:56%;}
-.col{
-  writing-mode:vertical-rl;
-  text-orientation:upright;
-  white-space:nowrap;
-  height:100%;
-  flex:0 0 auto;
-  width:2.05em;
-  font-family:var(--brush);
-  color:var(--ink);
-  letter-spacing:.06em;
-}
-.col.chap{
-  width:2.7em;
-  font-size:1.3em;
-  letter-spacing:.5em;
-  color:#2f2213;
-  border-right:2.5px solid rgba(63,44,22,.8);
-  padding-right:.14em;
-}
-.col.item{width:2.25em;letter-spacing:.1em;color:#46331d;}
-/* 页码：最右侧上下居中 */
-.folio{
-  position:absolute;right:7px;top:50%;transform:translateY(-50%);
-  writing-mode:vertical-rl;
-  font-family:var(--brush);font-size:13px;color:#6d5334;
-  letter-spacing:4px;z-index:7;
-}
-/* ===================== 封面 / 封底 ===================== */
-.cover-face{position:absolute;inset:0;}
-.cover-face .big{
-  position:absolute;top:10%;right:18%;
-  writing-mode:vertical-rl;text-orientation:upright;
-  font-family:var(--brush);font-size:min(12vw,58px);
-  letter-spacing:12px;color:#2f2213;
-  text-shadow:1px 1px 0 rgba(255,240,200,.35);
-}
-.cover-face .sub{
-  position:absolute;top:15%;right:calc(18% + 84px);
-  writing-mode:vertical-rl;
-  font-family:var(--brush);font-size:min(5.4vw,26px);
-  letter-spacing:8px;color:var(--ink-soft);
-}
-.cover-face .era{
-  position:absolute;bottom:15%;left:26%;
-  writing-mode:vertical-rl;
-  font-family:var(--brush);font-size:15px;letter-spacing:5px;color:#6d5334;
-}
-.seal{
-  position:absolute;bottom:12%;right:26%;
-  writing-mode:vertical-rl;text-orientation:upright;
-  font-family:var(--brush);color:var(--seal);
-  border:3px solid var(--seal);border-radius:5px;
-  padding:10px 7px;font-size:19px;letter-spacing:4px;
-  transform:rotate(-5deg);opacity:.88;
-  box-shadow:0 0 0 1px rgba(165,53,42,.25);
-  mix-blend-mode:multiply;z-index:8;
-}
-.seal.small{font-size:15px;padding:7px 5px;border-width:2.5px;letter-spacing:3px;}
-/* ===================== 辈份字格：两行×每行六字 ===================== */
-.genwrap{
-  position:absolute;left:38px;right:38px;top:48%;bottom:40px;
-  display:flex;flex-direction:row-reverse;flex-wrap:wrap;
-  align-content:space-evenly;gap:10px;
-  z-index:3;
-}
-.gen-cell{
-  width:calc((100% - 50px) / 6);aspect-ratio:1/1;flex:none;
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--brush);font-size:min(6.2vw,32px);color:#3c2b17;
-  border:2px solid rgba(85,60,25,.6);
-  background:rgba(255,246,220,.35);
-  box-shadow:inset 0 0 6px rgba(120,85,40,.2);
-}
-/* ===================== 翻页动画层 ===================== */
-.flipper{
-  position:absolute;top:0;left:0;width:100%;height:100%;
-  transform-origin:left center;transform-style:preserve-3d;
-  z-index:40;pointer-events:none;
-}
-.flipper .face{
-  position:absolute;inset:0;
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;
-}
-.flipper .face .pg{opacity:1;}
-.flipper .back{transform:rotateY(180deg);}
-/* 操作提示 */
-.hint{
-  position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-  z-index:60;color:rgba(225,200,155,.7);white-space:nowrap;
-  font-size:12.5px;letter-spacing:2px;font-family:var(--brush);
-  pointer-events:none;transition:opacity 1.2s;
-}
-@media (min-width:900px){
-  .book{width:min(70vw,600px);height:min(84dvh,740px);}
-}
-</style>
+        .history-card {
+            background: var(--color-card);
+            border-radius: var(--radius-lg);
+            padding: 32px 36px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(91, 70, 54, 0.08);
+            transition: all 0.2s;
+        }
+        .history-card:hover { box-shadow: var(--shadow-md); }
+
+        .history-card h2 {
+            color: var(--color-ink);
+            border-bottom: 1px solid rgba(201, 163, 78, 0.5);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+            font-size: var(--text-subheading);
+            letter-spacing: 3px;
+            font-family: var(--font-kai);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .history-card h2::before {
+            content: '';
+            width: 5px;
+            height: 22px;
+            background: var(--color-seal);
+            border-radius: 1px;
+            flex-shrink: 0;
+        }
+
+        .history-card p {
+            line-height: 2.1;
+            font-size: var(--text-body);
+            text-indent: 2em;
+            margin-bottom: 12px;
+            color: var(--color-text);
+        }
+
+        .history-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .history-card ul li {
+            padding: 10px 18px 10px 34px;
+            position: relative;
+            margin-bottom: 8px;
+            background: var(--color-bg-light);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+        }
+        .history-card ul li::before {
+            content: '✦';
+            position: absolute;
+            left: 12px;
+            color: var(--color-gold);
+        }
+        .history-card ul li strong { color: var(--color-accent); margin-right: 6px; }
+
+        .timeline {
+            position: relative;
+            max-width: 700px;
+            margin: 20px auto 0;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--color-gold), var(--color-primary-light), var(--color-gold));
+        }
+        .tl-item {
+            position: relative;
+            margin-bottom: 22px;
+            padding: 12px 20px;
+            background: var(--color-bg-light);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--color-gold);
+        }
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -29px;
+            top: 16px;
+            width: 12px;
+            height: 12px;
+            background: var(--color-gold);
+            border-radius: 50%;
+            border: 3px solid var(--color-card);
+            box-shadow: 0 0 0 2px var(--color-gold);
+        }
+        .tl-item h3 { color: var(--color-primary); font-size: 16px; margin-bottom: 4px; }
+        .tl-item p { text-indent: 0; font-size: 14px; margin: 0; color: var(--color-text-soft); }
+
+        .quotation {
+            background: linear-gradient(135deg, #fff9e6, #fff3cc);
+            border-left: 4px solid var(--color-gold);
+            padding: 18px 24px;
+            margin: 14px 0;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-size: 15px;
+            line-height: 2;
+        }
+        .quotation strong { color: var(--color-accent); font-size: 16px; }
+
+        .gen-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+        .gen-badge {
+            padding: 6px 14px;
+            background: var(--color-primary);
+            color: var(--color-bg);
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .intro-text {
+            font-size: var(--text-body);
+            line-height: 2.2;
+            text-indent: 2em;
+            padding: 18px 22px;
+            background: var(--color-bg-light);
+            border-radius: var(--radius-sm);
+            margin-bottom: 20px;
+            border: 1px dashed rgba(91, 70, 54, 0.25);
+            font-family: var(--font-kai);
+            color: #4a3826;
+        }
+
+        .quotation strong { font-family: var(--font-kai); letter-spacing: 3px; }
+
+        @media (max-width: 768px) {
+            .history-card { padding: 20px; }
+        }
+    </style>
 </head>
 <body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">陈氏家族</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="ls.html" class="active">家族历史</a></li>
+                <li><a href="zp.html">关系图谱</a></li>
+                <li><a href="lt.html">家族论坛</a></li>
+            </ul>
+        </div>
+    </nav>
 
-<div class="nav-tag">
-  <a href="fugu.html">首页</a>
-  <a href="ls.html" class="cur">族史</a>
-  <a href="zp.html">图谱</a>
-  <a href="lt.html">论坛</a>
-</div>
-<div class="book-mark">颍川陈氏 · 家乘一卷</div>
+    <h1 class="page-title">陈氏家族历史</h1>
 
-<div class="stage">
-  <div class="book" id="book"></div>
-</div>
+    <div class="history-wrap">
+        <div class="history-card">
+            <h2>家族起源</h2>
+            <p>陈氏家族源远流长，据家谱记载，最早可追溯至春秋战国时期。先祖陈完，原为陈国公族，后因避祸迁居齐国，改姓田氏。至西汉时期，田氏后人恢复陈姓，定居于颍川郡（今河南许昌一带），成为当地望族。</p>
+            <p>东汉末年，陈氏家族因战乱南迁至江南地区。唐宋时期，家族逐渐发展壮大，涌现出多位进士及朝廷官员。明清时期，陈氏家族分支遍布全国各地，其中一支迁至福建沿海地区，成为当地重要的商业家族。</p>
+        </div>
 
-<div class="hint" id="hint">轻点页面左／右半侧 · 或左右滑动翻页</div>
+        <div class="history-card">
+            <h2>家族迁徙</h2>
+            <div class="timeline">
+                <div class="tl-item"><h3>春秋战国</h3><p>先祖陈完自陈国迁至齐国，改姓田氏</p></div>
+                <div class="tl-item"><h3>西汉时期</h3><p>田氏后人恢复陈姓，定居颍川郡</p></div>
+                <div class="tl-item"><h3>东汉末年</h3><p>因战乱南迁至江南地区</p></div>
+                <div class="tl-item"><h3>明清时期</h3><p>分支迁至福建沿海，发展商业</p></div>
+                <div class="tl-item"><h3>民国时期</h3><p>部分族人迁往东南亚发展</p></div>
+            </div>
+        </div>
 
-<script>
-/* ============ 全书文字（原文照录，改文字只动这里） ============ */
-var CONTENT = {
-  li: [
-    {k:'chap', t:'凡例'},
-    {k:'para', t:'是谱也，纪源流、序昭穆、明世系，所以敬宗而收族也。'},
-    {k:'para', t:'今据旧谱并合族长者口传，重辑成帙，分为五卷：曰渊源、曰迁徙、曰先贤、曰家训、世系附焉。'},
-    {k:'item', t:'谱牒残缺者，阙疑存真，不敢妄补；'},
-    {k:'item', t:'散处他乡者，未经明叙，不敢擅登；'},
-    {k:'item', t:'后之览者，续而辑之，是所望焉。'}
-  ],
-  q1: [
-    {k:'chap', t:'家族起源'},
-    {k:'para', t:'陈氏家族源远流长，据家谱记载，最早可追溯至春秋战国时期。先祖陈完，原为陈国公族，后因避祸迁居齐国，改姓田氏。至西汉时期，田氏后人恢复陈姓，定居于颍川郡（今河南许昌一带），成为当地望族。'}
-  ],
-  q2: [
-    {k:'chap', t:'家族起源'},
-    {k:'para', t:'东汉末年，陈氏家族因战乱南迁至江南地区。唐宋时期，家族逐渐发展壮大，涌现出多位进士及朝廷官员。明清时期，陈氏家族分支遍布全国各地，其中一支迁至福建沿海地区，成为当地重要的商业家族。'}
-  ],
-  qian: [
-    {k:'chap', t:'家族迁徙'},
-    {k:'item', t:'春秋战国 ◆ 先祖陈完自陈国迁至齐国，改姓田氏'},
-    {k:'item', t:'西汉时期 ◆ 田氏后人恢复陈姓，定居颍川郡'},
-    {k:'item', t:'东汉末年 ◆ 因战乱南迁至江南地区'},
-    {k:'item', t:'明清时期 ◆ 分支迁至福建沿海，发展商业'},
-    {k:'item', t:'民国时期 ◆ 部分族人迁往东南亚发展'}
-  ],
-  ming: [
-    {k:'chap', t:'家族名人'},
-    {k:'item', t:'陈寔 ◆ ——东汉名士，以德行著称'},
-    {k:'item', t:'陈寿 ◆ ——西晋著名史学家，著有《三国志》'},
-    {k:'item', t:'陈子昂 ◆ ——唐代著名诗人，开创唐诗新风格'},
-    {k:'item', t:'陈亮 ◆ ——南宋思想家，永康学派代表人物'},
-    {k:'item', t:'陈嘉庚 ◆ ——近代著名爱国华侨领袖'}
-  ],
-  xun1: [
-    {k:'chap', t:'家族家训'},
-    {k:'para', t:'陈氏家族历来重视家风建设，家训代代相传：'},
-    {k:'item', t:'“孝悌为先，诚信为本”'},
-    {k:'item', t:'“勤俭持家，耕读传世”'}
-  ],
-  xun2: [
-    {k:'chap', t:'家族家训'},
-    {k:'item', t:'“和睦邻里，济困扶危”'},
-    {k:'item', t:'“忠厚传家，诗书继世”'},
-    {k:'para', t:'这些家训至今仍被家族成员奉为行为准则，影响着每一代陈氏后人。'}
-  ],
-  xu1: [
-    {k:'chap', t:'南张庄子陈氏家族'},
-    {k:'para', t:'夫家之有谱，犹國之有史也。家谱则一姓之纲纪以清，上而溯其渊源，寓绍先之志；而下续其繁衍，成后世之功论。'},
-    {k:'para', t:'不论少长，不论富贵，皆係祖宗之子孫。问尊卑而不问贵贱，虽支派流之亲疏有分，非欲其情之淡也；虽远近划一，特以严分而非欲其恩之薄也。'}
-  ],
-  xu2: [
-    {k:'chap', t:'南张庄子陈氏家族'},
-    {k:'para', t:'是故，一以承先，一以裕后，一以辨名分，一以示和睦。家谱之重，亦綦重矣哉！'},
-    {k:'para', t:'我陳氏家族，上世几代谱牒因故被焚，至今典籍翻阅不禁，心甚重之。故集本族长者口传述叙如后，供后人研考。'}
-  ],
-  xu3: [
-    {k:'chap', t:'南张庄子陈氏家族'},
-    {k:'para', t:'夫水有源而不知其源之所在，木有本而不知其本之系存。如是，我寿至百年，富贵多金，虽仍若本人，亦不啻天地间一世之蜉蝣耳。明其宗族，说理道，遗愿启后，方能济人也。'},
-    {k:'para', t:'我陳氏家族，遠籍山西太原，后移文安縣西碼頭。陳族之裔，支派繁衍，譜志失传。所幸自远祖建基至清時，始由西碼头移至大邀舖居住，嗣后又移至靜邑西南二十五里南張家庄。'}
-  ],
-  xu4: [
-    {k:'chap', t:'南张庄子陈氏家族'},
-    {k:'para', t:'惟溯我支始祖之派系，意不能編識其字氏。速后世更難追思親目，於是慨先人世系湮没。爰推基誌，謹將聚处本地者按支分列，各以次及，敬列譜先。其散居他乡者，未經明叙，不敢擅登。故所绍先，亦所以啟后也。'},
-    {k:'para', t:'更期少不凌长，尊不傲卑，勿以富而欺貧，勿以貴而制賤，勿以疏而不睦，勿以遠而不和。斯不失一体相传之谊也，不忝先人矣，豈非幸甚！'}
-  ],
-  bei: [
-    {k:'chap', t:'家族辈份'},
-    {k:'para', t:'家族辈份排列暂定十二个字，后代取名须严格遵循：'}
-  ],
-  beizhu: [
-    {k:'chap', t:'辈份附注'},
-    {k:'para', t:'第輩份取名用号，否則無法排列輩份和名次。如輩份名次不列，無法登入譜冊；若出現名字重複，依長為準，幼者更之。'}
-  ],
-  ba: [
-    {k:'chap', t:'跋'},
-    {k:'item', t:'根深叶茂 · 源远流长'},
-    {k:'para', t:'公元二零二五年 · 陈氏家族 版权所有 · 敬辑'}
-  ]
-};
+        <div class="history-card">
+            <h2>家族名人</h2>
+            <ul>
+                <li><strong>陈寔</strong>——东汉名士，以德行著称</li>
+                <li><strong>陈寿</strong>——西晋著名史学家，著有《三国志》</li>
+                <li><strong>陈子昂</strong>——唐代著名诗人，开创唐诗新风格</li>
+                <li><strong>陈亮</strong>——南宋思想家，永康学派代表人物</li>
+                <li><strong>陈嘉庚</strong>——近代著名爱国华侨领袖</li>
+            </ul>
+        </div>
 
-/* ============ 页面定义（单页模式，共 16 页） ============ */
-var GEN = '明启桂玉静田鳳国培佳继昌'.split('');
-var PAGES = [
-  {type:'cover'},
-  {type:'text', p:'li',    folio:'卷一 · 扉页',   seal:'颍川'},
-  {type:'text', p:'q1',    folio:'卷一 · 第一页'},
-  {type:'text', p:'q2',    folio:'卷一 · 第二页'},
-  {type:'text', p:'qian',  folio:'卷一 · 第三页'},
-  {type:'text', p:'ming',  folio:'卷一 · 第四页'},
-  {type:'text', p:'xun1',  folio:'卷一 · 第五页'},
-  {type:'text', p:'xun2',  folio:'卷一 · 第六页'},
-  {type:'text', p:'xu1',   folio:'卷一 · 第七页'},
-  {type:'text', p:'xu2',   folio:'卷一 · 第八页'},
-  {type:'text', p:'xu3',   folio:'卷一 · 第九页'},
-  {type:'text', p:'xu4',   folio:'卷一 · 第十页'},
-  {type:'gen',  p:'bei',   folio:'卷一 · 第十一页'},
-  {type:'text', p:'beizhu',folio:'卷一 · 第十二页'},
-  {type:'text', p:'ba',    folio:'卷一 · 第十三页', seal:'陈氏家谱'},
-  {type:'end'}
-];
+        <div class="history-card">
+            <h2>家族家训</h2>
+            <p>陈氏家族历来重视家风建设，家训代代相传：</p>
+            <div class="quotation"><strong>"孝悌为先，诚信为本"</strong></div>
+            <div class="quotation"><strong>"勤俭持家，耕读传世"</strong></div>
+            <div class="quotation"><strong>"和睦邻里，济困扶危"</strong></div>
+            <div class="quotation"><strong>"忠厚传家，诗书继世"</strong></div>
+            <p>这些家训至今仍被家族成员奉为行为准则，影响着每一代陈氏后人。</p>
+        </div>
 
-var STITCH = '<div class="gutter"><i></i><i></i><i></i><i></i></div>';
+        <div class="history-card">
+            <h2>南张庄子陈氏家族</h2>
+            <div class="intro-text">
+                夫家之有谱，犹國之有史也。家谱则一姓之纲纪以清，上而溯其渊源，寓绍先之志；而下续其繁衍，成后世之功论。<br><br>
+                不论少长，不论富贵，皆係祖宗之子孫。问尊卑而不问贵贱，虽支派流之亲疏有分，非欲其情之淡也；虽远近划一，特以严分而非欲其恩之薄也。<br><br>
+                是故，一以承先，一以裕后，一以辨名分，一以示和睦。家谱之重，亦綦重矣哉！
+            </div>
+            <div class="intro-text">
+                我陳氏家族，上世几代谱牒因故被焚，至今典籍翻阅不禁，心甚重之。故集本族长者口传述叙如后，供后人研考。<br><br>
+                夫水有源而不知其源之所在，木有本而不知其本之系存。如是，我寿至百年，富贵多金，虽仍若本人，亦不啻天地间一世之蜉蝣耳。明其宗族，说理道，遗愿启后，方能济人也。<br><br>
+                我陳氏家族，遠籍山西太原，后移文安縣西碼頭。陳族之裔，支派繁衍，譜志失传。所幸自远祖建基至清時，始由西碼头移至大邀舖居住，嗣后又移至靜邑西南二十五里南張家庄。<br><br>
+                惟溯我支始祖之派系，意不能編識其字氏。速后世更難追思親目，於是慨先人世系湮没。爰推基誌，謹將聚处本地者按支分列，各以次及，敬列譜先。其散居他乡者，未經明叙，不敢擅登。故所绍先，亦所以啟后也。<br><br>
+                更期少不凌长，尊不傲卑，勿以富而欺貧，勿以貴而制賤，勿以疏而不睦，勿以遠而不和。斯不失一体相传之谊也，不忝先人矣，豈非幸甚！
+            </div>
+        </div>
 
-function buildPage(spec){
-  var pg = document.createElement('div');
-  pg.className = 'pg';
-  var html = '<div class="frame"></div>';
-  if (spec.type === 'cover'){
-    html += '<div class="cover-face">'
-      + '<div class="big">陈氏家谱</div>'
-      + '<div class="sub">卷一 · 家族历史</div>'
-      + '<div class="era">光绪旧辑 · 乙巳重梓</div>'
-      + '<div class="seal">陈氏家谱</div>'
-      + '</div>';
-  } else if (spec.type === 'end'){
-    html += '<div class="cover-face"><div class="big" style="right:44%;top:30%;font-size:min(10vw,48px);">完</div></div>';
-  } else {
-    html += '<div class="cols' + (spec.type === 'gen' ? ' short' : '') + '" data-p="' + spec.p + '"></div>';
-    if (spec.type === 'gen'){
-      html += '<div class="genwrap">' + GEN.map(function(g){ return '<div class="gen-cell">' + g + '</div>'; }).join('') + '</div>';
-    }
-    html += '<div class="folio">' + (spec.folio || '') + '</div>';
-    if (spec.seal) html += '<div class="seal small" style="bottom:12%;left:16%;">' + spec.seal + '</div>';
-  }
-  html += STITCH;
-  pg.innerHTML = html;
-  return pg;
-}
+        <div class="history-card">
+            <h2>家族辈份</h2>
+            <p>家族辈份排列暂定十二个字，后代取名须严格遵循：</p>
+            <div class="gen-badge-row">
+                <span class="gen-badge">明</span>
+                <span class="gen-badge">启</span>
+                <span class="gen-badge">桂</span>
+                <span class="gen-badge">玉</span>
+                <span class="gen-badge">静</span>
+                <span class="gen-badge">田</span>
+                <span class="gen-badge">鳳</span>
+                <span class="gen-badge">国</span>
+                <span class="gen-badge">培</span>
+                <span class="gen-badge">佳</span>
+                <span class="gen-badge">继</span>
+                <span class="gen-badge">昌</span>
+            </div>
+            <p style="margin-top: 14px; color: var(--color-text-soft); font-size: 14px; text-indent: 0;">
+                第輩份取名用号，否則無法排列輩份和名次。如輩份名次不列，無法登入譜冊；若出現名字重複，依長為準，幼者更之。
+            </p>
+        </div>
+    </div>
 
-var book = document.getElementById('book');
-var pages = PAGES.map(function(s){ var el = buildPage(s); book.appendChild(el); return el; });
-
-/* ============ 分列引擎：每列写到底才换下一列 ============ */
-function fillPage(el, segs){
-  el.innerHTML = '';
-  var failed = false, col = null;
-
-  function makeCol(cls){
-    col = document.createElement('div');
-    col.className = 'col' + (cls ? ' ' + cls : '');
-    el.appendChild(col);
-    if (el.scrollWidth > el.clientWidth + 2) failed = true;
-  }
-  function setCol(text){
-    col.textContent = text;
-    if (col.scrollHeight > col.clientHeight + 1) failed = true;
-  }
-  function room(text){
-    var base = col.textContent;
-    col.textContent = base + text;
-    if (col.scrollHeight <= col.clientHeight + 1){ col.textContent = base; return text.length; }
-    var lo = 0, hi = text.length;
-    while (lo < hi){
-      var mid = Math.ceil((lo + hi) / 2);
-      col.textContent = base + text.slice(0, mid);
-      if (col.scrollHeight <= col.clientHeight + 1) lo = mid; else hi = mid - 1;
-    }
-    col.textContent = base;
-    return lo;
-  }
-
-  for (var i = 0; i < segs.length && !failed; i++){
-    var s = segs[i];
-    if (s.k === 'chap' || s.k === 'item'){
-      makeCol(s.k);
-      setCol(s.t);
-      col = null;
-      continue;
-    }
-    if (!col) makeCol('');
-    var text = '\u3000\u3000' + s.t;
-    var guard = 0;
-    while (text.length && !failed && guard++ < 300){
-      var take = room(text);
-      if (take === 0){ makeCol(''); continue; }
-      col.textContent += text.slice(0, take);
-      text = text.slice(take);
-      if (text.length) makeCol('');
-    }
-  }
-  return !failed;
-}
-
-function layoutPage(el){
-  var segs = CONTENT[el.dataset.p];
-  if (!segs) return;
-  var fs = el._fs || 18;
-  for (var i = 0; i < 14; i++){
-    el.style.fontSize = fs + 'px';
-    if (fillPage(el, segs)){ el._fs = fs; return; }
-    fs -= 1;
-  }
-  el.style.fontSize = fs + 'px';
-  fillPage(el, segs);
-}
-function layoutAll(){
-  var list = document.querySelectorAll('.cols');
-  for (var i = 0; i < list.length; i++) layoutPage(list[i]);
-}
-layoutAll();
-/* 毛笔字体为网络加载：加载完成后按真实字宽重新排版，保证各端一致 */
-if (document.fonts){
-  document.fonts.load('20px "Ma Shan Zheng"').then(layoutAll).catch(function(){});
-  document.fonts.ready.then(layoutAll);
-}
-var _rt;
-window.addEventListener('resize', function(){ clearTimeout(_rt); _rt = setTimeout(layoutAll, 200); });
-if (window.visualViewport){
-  window.visualViewport.addEventListener('resize', function(){
-    clearTimeout(_rt); _rt = setTimeout(layoutAll, 200);
-  });
-}
-
-/* ============ 翻页（轻点半侧 / 左右滑动 / 方向键） ============ */
-var cur = 0, animating = false;
-var hint = document.getElementById('hint');
-
-function setState(){
-  pages.forEach(function(p, i){ p.classList.toggle('cur', i === cur); });
-}
-
-function flip(to){
-  if (animating || to < 0 || to >= pages.length) return;
-  animating = true;
-  var forward = to > cur;
-  var flipEl = document.createElement('div');
-  flipEl.className = 'flipper';
-
-  var f = document.createElement('div'); f.className = 'face front';
-  f.appendChild(pages[cur].cloneNode(true));
-  var b = document.createElement('div'); b.className = 'face back';
-  b.appendChild(pages[to].cloneNode(true));
-  flipEl.appendChild(f); flipEl.appendChild(b);
-  book.appendChild(flipEl);
-
-  pages[cur].classList.remove('cur');
-  pages[to].classList.add('cur');
-
-  flipEl.style.transform = 'rotateY(' + (forward ? 0 : -180) + 'deg)';
-  void flipEl.offsetWidth;
-  flipEl.style.transition = 'transform .85s cubic-bezier(.4,.1,.2,1)';
-  flipEl.style.transform = 'rotateY(' + (forward ? -180 : 0) + 'deg)';
-
-  var done = false;
-  function fin(){
-    if (done) return; done = true;
-    flipEl.remove();
-    cur = to;
-    animating = false;
-    setState();
-  }
-  flipEl.addEventListener('transitionend', fin);
-  setTimeout(fin, 1000);
-  if (hint) hint.style.opacity = 0;
-}
-
-book.addEventListener('click', function(e){
-  var r = book.getBoundingClientRect();
-  (e.clientX - r.left) < r.width / 2 ? flip(cur - 1) : flip(cur + 1);
-});
-document.addEventListener('keydown', function(e){
-  if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); flip(cur + 1); }
-  if (e.key === 'ArrowLeft'  || e.key === 'PageUp')  { e.preventDefault(); flip(cur - 1); }
-});
-var tx = null, ty = null;
-book.addEventListener('touchstart', function(e){
-  tx = e.touches[0].clientX; ty = e.touches[0].clientY;
-}, {passive:true});
-book.addEventListener('touchend', function(e){
-  if (tx === null) return;
-  var dx = e.changedTouches[0].clientX - tx;
-  var dy = e.changedTouches[0].clientY - ty;
-  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
-    dx < 0 ? flip(cur + 1) : flip(cur - 1);
-  }
-  tx = ty = null;
-}, {passive:true});
-
-setState();
-setTimeout(function(){ if (hint) hint.style.opacity = 0; }, 6000);
-</script>
+    <footer class="footer">
+        <p class="footer-motto">根深叶茂 · 源远流长</p>
+        <p>&copy; 2025 陈氏家族 版权所有</p>
+    </footer>
 </body>
 </html>

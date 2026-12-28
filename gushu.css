@@ -292,9 +292,9 @@ body::before{
 .cell{
   position:relative;flex:1;min-height:0;
   direction:ltr;
-  border:2px solid rgba(85,60,25,.55);
-  background:rgba(255,246,220,.30);
-  box-shadow:inset 0 0 10px rgba(120,85,40,.18);
+  border:1px solid rgba(85,60,25,.09);          /* 边框近乎不可见，仅极淡的墨色提示 */
+  background:rgba(255,246,220,.13);             /* 纸色微亮，模拟年代差自然晕染 */
+  box-shadow:inset 0 0 10px rgba(120,85,40,.06);
   display:flex;flex-direction:column;
   align-items:stretch;justify-content:center;
   gap:3px;padding:6px 4px;
@@ -312,10 +312,11 @@ body::before{
   flex:0 1 auto;
   display:flex;align-items:center;justify-content:center;
   overflow:hidden;
+  white-space:nowrap; /* 竖排名字不折列，超宽由 fitNames 缩字号解决 */
 }
-.cell:hover{background:rgba(124,47,36,.10);}
+.cell:hover{background:rgba(124,47,36,.08);}
 .cell:hover .nm{color:#7c2f24;}
-.cell.cur{border-color:rgba(124,47,36,.9);}
+.cell.cur{border-color:rgba(124,47,36,.30);}
 .cell.cur .nm{color:#7c2f24;}
 .cell.self::after{
   content:'己';

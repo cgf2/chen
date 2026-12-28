@@ -141,6 +141,22 @@ function fillCols(el,segs){
   return !failed;
 }
 
+/* 名字单列自适应：手机端矮格子里 3 字名竖排放不下会折列溢出，
+   检测横向溢出（竖排折列=内容横向变宽），逐步缩字号直至单列放下 */
+function fitNames(pg){
+  var nms=pg.querySelectorAll('.cell .nm');
+  for(var i=0;i<nms.length;i++){
+    var el=nms[i];
+    el.style.fontSize='';
+    var fs=parseFloat(getComputedStyle(el).fontSize);
+    var min=fs*0.6,guard=0;
+    while(guard++<14&&el.scrollWidth>el.clientWidth+1&&fs>min){
+      fs-=1;
+      el.style.fontSize=fs+'px';
+    }
+  }
+}
+
 function layoutOne(pg){
   var el=pg.querySelector('[data-cols]');
   if(!el) return;
@@ -195,11 +211,11 @@ GS.render=function(defs,index){
   all=defs||[];
   book.innerHTML='';
   pages=all.map(function(s){var el=buildPage(s);book.appendChild(el);return el;});
-  pages.forEach(layoutOne);
+  pages.forEach(function(p){layoutOne(p);fitNames(p);});
   cur=Math.min(index||0,Math.max(pages.length-1,0));
   setState();
 };
-GS.relayout=function(){pages.forEach(layoutOne);};
+GS.relayout=function(){pages.forEach(function(p){layoutOne(p);fitNames(p);});};
 GS.jump=function(i){if(i>=0&&i<pages.length&&i!==cur){cur=i;setState();}};
 GS.count=function(){return pages.length;};
 
